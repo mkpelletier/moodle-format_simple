@@ -2594,6 +2594,14 @@ body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .activity
     color: #e8eaf0;
 }
 
+/* mod_bigbluebuttonbn's room panel (session status, start time, moderator and
+   viewer counts) sits outside .activity-description and sets no colour of its
+   own, so it inherits Boost's near-black body text. Set on the wrapper, so
+   that its buttons and links keep their own colours. */
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] #bigbluebuttonbn-room-view {
+    color: #e8eaf0;
+}
+
 /* Bootstrap's .card component (e.g. the quiz attempt summary cards) paints
    its own explicit background the same way .generaltable did, via
    var(--bs-body-bg)/var(--bs-card-cap-bg) rather than inheriting the page

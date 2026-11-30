@@ -2,6 +2,20 @@
 
 All notable changes to the Simple course format plugin are documented in this file.
 
+## v1.2.1 (2026-11-30) - Stable
+
+### Added
+- Course tools icons for Smart grader, Friction radar, Teach Assist, CoIFish Insights, Advanced
+  grading, Subscriptions, Export, Manage threads, and Track / Don't track unread posts, which all
+  showed the default "..." icon.
+- Six of these use a Font Awesome Pro icon where the site's own CSS defines it (`fa-radar`,
+  `fa-robot-astromech`, `fa-arrow-progress`, `fa-up-from-dotted-line`, `fa-reel` and
+  `fa-bookmark-slash`). Everywhere else they show a similar icon from the free set Moodle ships.
+  No Pro files are included in the plugin.
+
+### Fixed
+- In dark mode, the BigBlueButton room panel's text was near-black on the dark page.
+
 ## v1.2.0 (2026-09-29) - Stable
 
 ### Added
