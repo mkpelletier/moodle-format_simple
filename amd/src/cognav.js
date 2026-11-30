@@ -61,6 +61,10 @@ define(['core/ajax', 'core/str', 'core/templates', 'core_filters/events'], funct
      * Keys are matched against the nav item's data-key attribute or
      * lowercased text content.
      *
+     * Moodle ships Font Awesome Free. A value naming two icons is a Font
+     * Awesome Pro icon, used where the site supplies it, followed by the free
+     * icon that stands in for it everywhere else.
+     *
      * @type {Object<string, string>}
      */
     var COG_ICON_MAP = {
@@ -125,16 +129,57 @@ define(['core/ajax', 'core/str', 'core/templates', 'core_filters/events'], funct
         'external tool': 'fa-external-link-alt',
         'recycle bin': 'fa-trash',
         'unified grader': 'img:/local/unifiedgrader/pix/icon.png',
+        'smart grader': 'fa-wand-sparkles',
+        'qtype_smartgrader': 'fa-wand-sparkles',
+        'friction radar': 'fa-radar fa-satellite-dish',
+        'teach assist': 'fa-robot-astromech fa-robot',
+        'local_teachassist': 'fa-robot-astromech fa-robot',
+        'coifish insights': 'fa-magnifying-glass-chart',
+        'gradereport_coifish_insights': 'fa-magnifying-glass-chart',
         'submission': 'fa-list-alt',
         'submissions': 'fa-list-alt',
         'override': 'fa-redo-alt',
         'overrides': 'fa-redo-alt',
         'freeze': 'fa-ban',
-        'syllabus': 'fa-info-circle'
+        'syllabus': 'fa-info-circle',
+        'advanced grading': 'fa-arrow-progress fa-bars-progress',
+        'advgrading': 'fa-arrow-progress fa-bars-progress',
+        'manage threads': 'fa-reel fa-tape',
+        't track unread posts': 'fa-bookmark-slash fa-eye-slash', // Matches either apostrophe in "Don't".
+        'track unread posts': 'fa-bookmark',
+        // Broad words, kept last so that a more specific match above wins.
+        'subscriptions': 'fa-square-rss',
+        'forumsubscriptions': 'fa-square-rss',
+        'export': 'fa-up-from-dotted-line fa-arrow-up-from-bracket'
     };
 
     /** @type {string} Default icon when no match is found. */
     var COG_ICON_DEFAULT = 'fa-ellipsis-h';
+
+    /**
+     * Pick the first icon in a list that the page's stylesheets define. The
+     * last one is taken on trust, as it is always an icon Moodle ships.
+     *
+     * @param {string} icons Space-separated Font Awesome classes, or an img: path.
+     * @return {string} A single icon.
+     */
+    var firstAvailableIcon = function(icons) {
+        var names = icons.split(' ');
+        while (names.length > 1) {
+            var probe = document.createElement('i');
+            probe.className = 'fa ' + names[0];
+            probe.hidden = true;
+            document.body.appendChild(probe);
+            var content = window.getComputedStyle(probe, '::before').content;
+            probe.remove();
+            // Anything but a quoted, non-empty string means there is no such glyph.
+            if (/^"[^"]+"$/.test(content)) {
+                break;
+            }
+            names.shift();
+        }
+        return names[0];
+    };
 
     /**
      * Resolve a Font Awesome icon class for a nav item.
@@ -145,13 +190,13 @@ define(['core/ajax', 'core/str', 'core/templates', 'core_filters/events'], funct
      */
     var resolveIcon = function(key, text) {
         if (key && COG_ICON_MAP[key.toLowerCase()]) {
-            return COG_ICON_MAP[key.toLowerCase()];
+            return firstAvailableIcon(COG_ICON_MAP[key.toLowerCase()]);
         }
         var lowerText = (text || '').toLowerCase();
         var keys = Object.keys(COG_ICON_MAP);
         for (var i = 0; i < keys.length; i++) {
             if (lowerText.indexOf(keys[i]) !== -1) {
-                return COG_ICON_MAP[keys[i]];
+                return firstAvailableIcon(COG_ICON_MAP[keys[i]]);
             }
         }
         return COG_ICON_DEFAULT;
