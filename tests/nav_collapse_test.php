@@ -185,10 +185,9 @@ final class nav_collapse_test extends \advanced_testcase {
 
         [$data, $html] = $this->render_content($course);
 
-        // Since 5.1, core flags the add-activity control the editing view uses as deprecated.
-        // That is separate from the pin, so the notice is allowed here.
-        $this->resetDebugging();
-
+        // The editing view renders the add-activity controls through the API of the Moodle
+        // version in use, so no deprecation notice is raised.
+        $this->assertDebuggingNotCalled();
         $this->assertTrue($data->editing);
         $this->assertFalse($data->shownavpin);
         $this->assertStringNotContainsString('data-action="toggle-navpin"', $html);

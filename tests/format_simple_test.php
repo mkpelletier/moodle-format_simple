@@ -678,7 +678,16 @@ final class format_simple_test extends \advanced_testcase {
             'learningoutcomes',
             'showsection0banner',
             'section0modal',
-            'privacy:metadata',
+            'navcollapse',
+            'navcollapse_help',
+            'navcollapsenever',
+            'navcollapseafter',
+            'navpin',
+            'hiddensections_help',
+            'privacy:metadata:preference:format_simple_darktheme',
+            'privacy:metadata:preference:format_simple_darkstart',
+            'privacy:metadata:preference:format_simple_darkend',
+            'privacy:metadata:preference:format_simple_navpinned',
         ];
 
         foreach ($requiredstrings as $stringkey) {

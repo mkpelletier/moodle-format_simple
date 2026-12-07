@@ -14,6 +14,9 @@ All notable changes to the Simple course format plugin are documented in this fi
 ### Fixed
 - The unit navigation collapsed under keyboard users while they were tabbing or arrowing through
   it. Keyboard focus now holds it open, and the delay starts once focus leaves.
+- On Moodle 5.1 and later, editing mode raised a deprecation notice for the add activity
+  controls, and the course settings form raised one for the Hidden sections help. The plugin
+  now uses the 5.1 API where it exists, and its own help string, and still works on 5.0.
 - The privacy documentation said the plugin stores no personal data. It stores each user's own
   preferences, which the privacy export already included.
 
