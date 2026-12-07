@@ -29,7 +29,9 @@ define([
     'core/str',
     'core/templates',
     'core_course/events',
-], function(Ajax, Str, Templates, CourseEvents) {
+    'core/notification',
+    'core_user/repository',
+], function(Ajax, Str, Templates, CourseEvents, Notification, UserRepository) {
     'use strict';
 
     /** @type {HTMLElement} Root element. */
@@ -50,8 +52,11 @@ define([
     /** @type {number|null} Timer ID for nav auto-collapse. */
     let collapseTimer = null;
 
-    /** @type {number} Delay in ms before nav collapses. */
-    const COLLAPSE_DELAY = 3000;
+    /** @type {number} Delay in ms before nav collapses, from the course setting; 0 never collapses. */
+    let collapseDelay = 3000;
+
+    /** @type {boolean} Whether the user has pinned the nav open. */
+    let navPinned = false;
 
     /** @type {Set<string>} Module view events already raised this session. */
     const viewedUrls = new Set();
@@ -102,6 +107,9 @@ define([
 
         isEditing = root.dataset.editing === 'true';
         activeSection = parseInt(root.dataset.activesection, 10) || 0;
+        const navCollapse = parseInt(root.dataset.navcollapse, 10);
+        collapseDelay = navCollapse >= 0 ? navCollapse * 1000 : 3000;
+        navPinned = root.dataset.navpinned === 'true';
 
         // Cog nav is loaded globally via cognav.js on all course pages.
         // No need to call it here — it runs independently.
@@ -333,8 +341,9 @@ define([
     /**
      * Set up auto-collapse of the navigation panel.
      *
-     * After 5 seconds of inactivity the nav slides down to show only
-     * progress indicators. Hovering expands it again.
+     * After the course's delay the nav narrows to a strip of progress indicators. It stays
+     * open while the pointer is over it, while keyboard focus is inside it, or while the user
+     * has pinned it, and never collapses when the course turns the delay off.
      */
     const setupNavCollapse = function() {
         const nav = root.querySelector('.simple-nav');
@@ -342,31 +351,121 @@ define([
             return;
         }
 
+        setupNavPin(nav);
+
         // Start the initial collapse timer.
         startCollapseTimer(nav);
 
-        // Expand on mouse enter.
         nav.addEventListener('mouseenter', function() {
-            clearTimeout(collapseTimer);
-            nav.classList.remove('is-collapsed');
+            expandNav(nav);
         });
 
-        // Re-start collapse timer on mouse leave.
         nav.addEventListener('mouseleave', function() {
             startCollapseTimer(nav);
         });
+
+        // Keyboard focus holds the nav open, so its labels don't vanish while someone is
+        // tabbing or arrowing through it. Only keyboard focus counts: a mouse click focuses a
+        // button in some browsers and not others, and the pointer already holds it open.
+        nav.addEventListener('focusin', function(e) {
+            if (hasVisibleFocus(e.target)) {
+                expandNav(nav);
+            }
+        });
+
+        nav.addEventListener('focusout', function(e) {
+            if (!nav.contains(e.relatedTarget)) {
+                startCollapseTimer(nav);
+            }
+        });
+    };
+
+    /**
+     * Set up the button that pins the nav open, saved as the user's preference.
+     *
+     * @param {HTMLElement} nav The navigation element.
+     */
+    const setupNavPin = function(nav) {
+        nav.classList.toggle('is-pinned', navPinned);
+
+        const pin = nav.querySelector('[data-action="toggle-navpin"]');
+        if (!pin) {
+            return;
+        }
+
+        pin.addEventListener('click', function() {
+            navPinned = !navPinned;
+            pin.setAttribute('aria-pressed', navPinned ? 'true' : 'false');
+            nav.classList.toggle('is-pinned', navPinned);
+
+            if (navPinned) {
+                expandNav(nav);
+            } else {
+                startCollapseTimer(nav);
+            }
+
+            UserRepository.setUserPreference('format_simple_navpinned', navPinned ? 1 : 0)
+                .catch(Notification.exception);
+        });
+    };
+
+    /**
+     * Whether an element has focus that the browser would show, which means keyboard focus.
+     *
+     * @param {Element} element The focused element.
+     * @return {boolean}
+     */
+    const hasVisibleFocus = function(element) {
+        try {
+            return element.matches(':focus-visible');
+        } catch (e) {
+            // A browser without :focus-visible: treat any focus as keyboard focus.
+            return true;
+        }
+    };
+
+    /**
+     * Expand the nav and cancel any pending collapse.
+     *
+     * @param {HTMLElement} nav The navigation element.
+     */
+    const expandNav = function(nav) {
+        clearTimeout(collapseTimer);
+        nav.classList.remove('is-collapsed');
+    };
+
+    /**
+     * Whether the nav may collapse now.
+     *
+     * @param {HTMLElement} nav The navigation element.
+     * @return {boolean}
+     */
+    const canCollapse = function(nav) {
+        if (!collapseDelay || navPinned || nav.matches(':hover')) {
+            return false;
+        }
+        const focused = document.activeElement;
+        return !(focused && nav.contains(focused) && hasVisibleFocus(focused));
     };
 
     /**
      * Start (or restart) the nav collapse timer.
      *
+     * Whatever holds the nav open is checked again when the timer fires: the pointer or the
+     * focus may have arrived since. Whichever one leaves last starts the timer again.
+     *
      * @param {HTMLElement} nav The navigation element.
      */
     const startCollapseTimer = function(nav) {
         clearTimeout(collapseTimer);
+        if (!collapseDelay || navPinned) {
+            return;
+        }
         collapseTimer = setTimeout(function() {
-            nav.classList.add('is-collapsed');
-        }, COLLAPSE_DELAY);
+            if (canCollapse(nav)) {
+                nav.classList.add('is-collapsed');
+            }
+        }, collapseDelay);
     };
 
     /**

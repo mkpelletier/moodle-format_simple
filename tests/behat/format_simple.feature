@@ -52,6 +52,46 @@ Feature: Simple format course display and navigation
     And I should see "Unit 3"
 
   @javascript
+  Scenario: A course can keep the unit navigation open
+    Given I log in as "teacher1"
+    And I am on "Course 1" course homepage
+    And "#format-simple-root[data-navcollapse='3']" "css_element" should exist
+    When I navigate to "Settings" in current page administration
+    And I expand all fieldsets
+    And I set the field "Collapse the unit navigation" to "Never"
+    And I press "Save and display"
+    And I log out
+    And I log in as "student1"
+    And I am on "Course 1" course homepage
+    Then "#format-simple-root[data-navcollapse='0']" "css_element" should exist
+    And "[data-action='toggle-navpin']" "css_element" should not exist
+
+  @javascript
+  Scenario: A student's pin keeps the unit navigation open across visits
+    Given I log in as "student1"
+    And I am on "Course 1" course homepage
+    When I click on "[data-action='toggle-navpin']" "css_element"
+    Then "[data-action='toggle-navpin'][aria-pressed='true']" "css_element" should exist
+    And I reload the page
+    And "[data-action='toggle-navpin'][aria-pressed='true']" "css_element" should exist
+    And I hover ".simple-content" "css_element"
+    And I wait "4" seconds
+    And ".simple-nav.is-collapsed" "css_element" should not exist
+    And I click on "[data-action='toggle-navpin']" "css_element"
+    And I reload the page
+    And "[data-action='toggle-navpin'][aria-pressed='false']" "css_element" should exist
+
+  @javascript
+  Scenario: Keyboard focus keeps the unit navigation open
+    Given I log in as "student1"
+    And I am on "Course 1" course homepage
+    And I hover ".simple-content" "css_element"
+    When I set the focus on the ".simple-nav-item[data-section='1']" "css_element"
+    And I press the down key
+    And I wait "4" seconds
+    Then ".simple-nav.is-collapsed" "css_element" should not exist
+
+  @javascript
   Scenario: A blocks drawer button's tooltip does not stay up over the other button
     Given the following "blocks" exist:
       | blockname    | contextlevel | reference | pagetypepattern | defaultregion |

@@ -237,14 +237,18 @@ final class format_simple_test extends \advanced_testcase {
         $this->assertArrayHasKey('hiddensections', $options);
         $this->assertArrayHasKey('showsection0banner', $options);
         $this->assertArrayHasKey('section0modal', $options);
+        $this->assertArrayHasKey('navcollapse', $options);
 
         $this->assertEquals(1, $options['hiddensections']['default']);
         $this->assertEquals(1, $options['showsection0banner']['default']);
         $this->assertEquals(0, $options['section0modal']['default']);
+        // Existing courses keep the 3 second collapse they had before the setting existed.
+        $this->assertEquals(3, $options['navcollapse']['default']);
 
         $this->assertEquals(PARAM_INT, $options['hiddensections']['type']);
         $this->assertEquals(PARAM_INT, $options['showsection0banner']['type']);
         $this->assertEquals(PARAM_INT, $options['section0modal']['type']);
+        $this->assertEquals(PARAM_INT, $options['navcollapse']['type']);
     }
 
     /**
@@ -267,6 +271,10 @@ final class format_simple_test extends \advanced_testcase {
 
         $this->assertArrayHasKey('label', $options['section0modal']);
         $this->assertEquals('select', $options['section0modal']['element_type']);
+
+        $this->assertArrayHasKey('label', $options['navcollapse']);
+        $this->assertEquals('select', $options['navcollapse']['element_type']);
+        $this->assertEquals([0, 3, 10], array_keys($options['navcollapse']['element_attributes'][0]));
     }
 
     /**

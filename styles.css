@@ -1847,6 +1847,75 @@ body.format-simple .simple-nav-callout {
     border-top: 1px solid var(--simple-border);
 }
 
+/* ---- Pin Button in Nav ---- */
+
+/* Stays at the foot of the panel, even when a long unit list scrolls. */
+.format-simple .simple-nav-footer {
+    position: sticky;
+    bottom: 0;
+    padding: 8px 0;
+    border-top: 1px solid var(--simple-border);
+    background: var(--simple-surface);
+}
+
+.format-simple .simple-nav-pin {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 20px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    font-size: 0.875rem;
+    color: var(--simple-text-secondary);
+    transition: background var(--simple-transition-fast), color var(--simple-transition-fast);
+}
+
+.format-simple .simple-nav-pin:hover {
+    background: var(--simple-border-light);
+    color: var(--simple-text);
+}
+
+.format-simple .simple-nav-pin:focus-visible {
+    outline: 2px solid var(--simple-accent);
+    outline-offset: -2px;
+    border-radius: var(--simple-radius-sm);
+}
+
+/* Same width as the progress indicators, so the icon lines up with them. A tilted pin is
+   unpinned; an upright one in the accent colour is pinned. */
+.format-simple .simple-nav-pin-icon {
+    display: flex;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    transform: rotate(45deg);
+    transition: transform var(--simple-transition-fast);
+}
+
+.format-simple .simple-nav-pin[aria-pressed="true"] {
+    color: var(--simple-accent);
+}
+
+.format-simple .simple-nav-pin[aria-pressed="true"] .simple-nav-pin-icon {
+    transform: none;
+}
+
+.format-simple .simple-nav.is-collapsed .simple-nav-pin {
+    justify-content: center;
+    padding-left: 12px;
+    padding-right: 12px;
+    gap: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .format-simple .simple-nav-pin-icon {
+        transition: none;
+    }
+}
+
 /* =========================================================================
    Mobile Header Bar (hamburger + course title)
    ========================================================================= */
@@ -1947,6 +2016,10 @@ body.format-simple .simple-mobile-header {
     }
 
     /* Disable collapse on tablet/mobile — nav uses drawer pattern instead. */
+    .format-simple .simple-nav-footer {
+        display: none;
+    }
+
     .format-simple .simple-nav.is-collapsed {
         width: 100%;
         min-width: 100%;

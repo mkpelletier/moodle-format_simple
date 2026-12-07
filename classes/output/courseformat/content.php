@@ -81,6 +81,13 @@ class content extends content_base {
 
         // Handle section 0 (Course Info) separately.
         $formatoptions = $format->get_format_options();
+
+        // Nav auto-collapse: the course sets the delay, and each user may pin the nav open.
+        // The pin is offered only where it can change anything and can be saved.
+        $data->navcollapse = max(0, (int) ($formatoptions['navcollapse'] ?? 3));
+        $data->navpinned = (bool) get_user_preferences('format_simple_navpinned', 0);
+        $data->shownavpin = $data->navcollapse > 0 && !$data->editing && isloggedin() && !isguestuser();
+
         $section0modal = !empty($formatoptions['section0modal']);
         $showindexactivities = !empty($formatoptions['showindexactivities']);
         $data->hassection0 = false;

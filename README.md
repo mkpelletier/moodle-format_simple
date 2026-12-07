@@ -59,6 +59,7 @@ Course-level settings (under **Course settings > Course format**):
 | Hidden sections | Whether hidden sections are collapsed or invisible | Invisible |
 | Show course banner | Display a hero banner on the Course Info section | Yes |
 | Show Course Info as overlay | Display section 0 in a floating overlay instead of inline | No |
+| Collapse the unit navigation | How long the unit navigation waits before narrowing to progress indicators (Never, 3 or 10 seconds). Students can pin it open for themselves | After 3 seconds |
 | Open single Q&A discussions directly | A Q&A forum with one discussion visible to a student opens that discussion from the course page | Yes |
 
 Section-level settings (under **Edit section**):
@@ -83,7 +84,9 @@ php admin/tool/behat/cli/run.php --tags=@format_simple
 
 ## Privacy
 
-This plugin does not store any personal data.
+The plugin stores only each user's own preferences, as standard Moodle user preferences: their
+colour theme (with the times auto dark mode starts and ends), and whether they pinned the unit
+navigation open. These are included in a privacy data export.
 
 ## License
 

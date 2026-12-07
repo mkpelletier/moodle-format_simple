@@ -2,6 +2,21 @@
 
 All notable changes to the Simple course format plugin are documented in this file.
 
+## v1.3.0 (2026-12-07) - Stable
+
+### Added
+- Course setting "Collapse the unit navigation" (Course settings > Course format): Never, after
+  3 seconds or after 10 seconds. Courses keep the current 3 seconds until a teacher changes it.
+- A "Keep navigation open" pin at the foot of the unit navigation. Each user's choice is saved and
+  applies on every course in this format. It is offered wherever the navigation can collapse, but
+  not in editing mode, to guests, or in the tablet and mobile drawer.
+
+### Fixed
+- The unit navigation collapsed under keyboard users while they were tabbing or arrowing through
+  it. Keyboard focus now holds it open, and the delay starts once focus leaves.
+- The privacy documentation said the plugin stores no personal data. It stores each user's own
+  preferences, which the privacy export already included.
+
 ## v1.2.1 (2026-11-30) - Stable
 
 ### Added
