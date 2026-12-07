@@ -264,7 +264,7 @@ class section extends section_base {
         // nothing but their text, so they have no separate description to show.
         $cmdata->description = '';
         if (!$cmdata->islabel && !empty($cm->showdescription) && !empty($cm->content)) {
-            $cmdata->description = $cm->content;
+            $cmdata->description = $this->get_filtered_content($cm);
         }
         $cmdata->hasdescription = ($cmdata->description !== '');
         $cmdata->name = $cm->get_formatted_name();
@@ -612,17 +612,31 @@ class section extends section_base {
         // A label is nothing but its text, and always carries showdescription, so it is taken
         // at face value rather than run through the check below.
         if ($cm->modname === 'label') {
-            return (string) $cm->content;
+            return $this->get_filtered_content($cm);
         }
 
         // Fall back to content provided by the module via the standard Moodle cm_info callback
         // (e.g. mod_courseschedule with showinline enabled). A module that is only showing its
         // description uses the same callback, and that belongs in the card, not in its place.
         if (!empty($cm->content) && empty($cm->showdescription)) {
-            return $cm->content;
+            return $this->get_filtered_content($cm);
         }
 
         return '';
+    }
+
+    /**
+     * The module's content (a label's text, or an activity's description), run through filters.
+     *
+     * Modules store this text formatted but deliberately unfiltered, leaving filtering to
+     * whoever displays it, as core's course page does through get_formatted_content(). Output
+     * as it is, filters such as Filter Codes never run and their tags show up as plain text.
+     *
+     * @param \cm_info $cm The course module info.
+     * @return string HTML content.
+     */
+    private function get_filtered_content(\cm_info $cm): string {
+        return $cm->get_formatted_content(['overflowdiv' => true, 'noclean' => true]);
     }
 
     /**

@@ -12,6 +12,8 @@ All notable changes to the Simple course format plugin are documented in this fi
   not in editing mode, to guests, or in the tablet and mobile drawer.
 
 ### Fixed
+- Text filters did not run on label text, activity descriptions, or other activity content shown
+  on the course page, so tags from filters such as Filter Codes appeared as plain text (#14).
 - The unit navigation collapsed under keyboard users while they were tabbing or arrowing through
   it. Keyboard focus now holds it open, and the delay starts once focus leaves.
 - On Moodle 5.1 and later, editing mode raised a deprecation notice for the add activity
