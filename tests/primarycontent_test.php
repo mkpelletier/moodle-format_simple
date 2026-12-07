@@ -306,6 +306,8 @@ final class primarycontent_test extends \advanced_testcase {
             'editoroptions' => ['maxfiles' => 0],
             'defaultsectionname' => 'Section 1',
             'showonly' => '',
+            // Core reads this since 5.1; editsection.php passes null when there is none.
+            'returnurl' => null,
         ]);
 
         $choices = $format->section_format_options(true)['primarycontent']['element_attributes'][0];
@@ -362,6 +364,8 @@ final class primarycontent_test extends \advanced_testcase {
                 'editoroptions' => ['maxfiles' => 0],
                 'defaultsectionname' => 'Section 1',
                 'showonly' => '',
+                // Core reads this since 5.1; editsection.php passes null when there is none.
+                'returnurl' => null,
             ]);
             $choices = $format->section_format_options(true)['primarycontent']['element_attributes'][0];
             $this->assertArrayHasKey($cmids['Third'], $choices);

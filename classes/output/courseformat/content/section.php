@@ -115,11 +115,17 @@ class section extends section_base {
 
             // Add an activity or resource button.
             if (has_capability('moodle/course:manageactivities', $coursecontext)) {
-                $data->cmcontrols = $output->course_section_add_cm_control(
-                    $course,
-                    (int) $section->section,
-                    null
-                );
+                // Moodle 5.1 replaced course_section_add_cm_control() (MDL-80295). Production
+                // is still on 5.0, which only has the old method.
+                if (method_exists($output, 'section_add_cm_controls')) {
+                    $data->cmcontrols = $output->section_add_cm_controls($format, $section);
+                } else {
+                    $data->cmcontrols = $output->course_section_add_cm_control(
+                        $course,
+                        (int) $section->section,
+                        null
+                    );
+                }
                 $data->hascmcontrols = !empty($data->cmcontrols);
             }
         }

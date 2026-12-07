@@ -56,7 +56,7 @@ Feature: Simple format course display and navigation
     Given I log in as "teacher1"
     And I am on "Course 1" course homepage
     And "#format-simple-root[data-navcollapse='3']" "css_element" should exist
-    When I navigate to "Settings" in current page administration
+    When I am on the "Course 1" "course editing" page
     And I expand all fieldsets
     And I set the field "Collapse the unit navigation" to "Never"
     And I press "Save and display"
@@ -85,11 +85,19 @@ Feature: Simple format course display and navigation
   Scenario: Keyboard focus keeps the unit navigation open
     Given I log in as "student1"
     And I am on "Course 1" course homepage
+    When I press tab key in ".simple-nav-item[data-section='1']" "css_element"
     And I hover ".simple-content" "css_element"
-    When I set the focus on the ".simple-nav-item[data-section='1']" "css_element"
-    And I press the down key
     And I wait "4" seconds
     Then ".simple-nav.is-collapsed" "css_element" should not exist
+    And I click on ".simple-content" "css_element"
+    And I wait "4" seconds
+    And ".simple-nav.is-collapsed" "css_element" should exist
+
+  @javascript
+  Scenario: The unit navigation pin is not offered while editing
+    Given I log in as "teacher1"
+    When I am on "Course 1" course homepage with editing mode on
+    Then "[data-action='toggle-navpin']" "css_element" should not exist
 
   @javascript
   Scenario: A blocks drawer button's tooltip does not stay up over the other button

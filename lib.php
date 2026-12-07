@@ -311,7 +311,8 @@ class format_simple extends core_courseformat\base {
                 [
                     'label' => new \lang_string('hiddensections'),
                     'help' => 'hiddensections',
-                    'help_component' => 'moodle',
+                    // Core deprecated its hiddensections_help in 5.1; the plugin has its own.
+                    'help_component' => 'format_simple',
                     'element_type' => 'select',
                     'element_attributes' => [
                         [
