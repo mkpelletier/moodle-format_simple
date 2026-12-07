@@ -27,6 +27,9 @@
     * navitems - Array of navigation items for the sidebar.
     * sections - Array of section content data.
     * activesection - The currently active section number.
+    * navcollapse - Seconds before the nav collapses in view mode; 0 never collapses it.
+    * navpinned - Whether the user has pinned the nav open.
+    * shownavpin - Whether to offer the button that pins the nav open.
 
     @package    format_simple
     @copyright  2025 South African Theological Seminary <ict@sats.ac.za>
@@ -38,6 +41,9 @@
         "editing": false,
         "hassections": true,
         "activesection": 1,
+        "navcollapse": 3,
+        "navpinned": false,
+        "shownavpin": true,
         "sectionreturn": 0,
         "navitems": [{"num": 1, "name": "Unit 1", "isactive": true, "progress": "notstarted", "percentage": 0}],
         "sections": []
@@ -71,6 +77,8 @@
      class="format-simple-wrapper"
      data-courseid="{{courseid}}"
      data-activesection="{{activesection}}"
+     data-navcollapse="{{navcollapse}}"
+     data-navpinned="{{#navpinned}}true{{/navpinned}}{{^navpinned}}false{{/navpinned}}"
      {{#editing}}data-editing="true"{{/editing}}>
 
     {{#hassections}}
@@ -229,6 +237,18 @@
         </div>
         {{/hasaddsection}}
         {{/editing}}
+
+        {{#shownavpin}}
+        <div class="simple-nav-footer">
+            <button class="simple-nav-pin"
+                    type="button"
+                    data-action="toggle-navpin"
+                    aria-pressed="{{#navpinned}}true{{/navpinned}}{{^navpinned}}false{{/navpinned}}">
+                <span class="simple-nav-pin-icon" aria-hidden="true"><i class="fa fa-thumbtack"></i></span>
+                <span class="simple-nav-label">{{#str}}navpin, format_simple{{/str}}</span>
+            </button>
+        </div>
+        {{/shownavpin}}
     </nav>
 
     {{! ---- Content Area ---- }}

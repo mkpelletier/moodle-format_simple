@@ -290,6 +290,10 @@ class format_simple extends core_courseformat\base {
                     'default' => 0,
                     'type' => PARAM_INT,
                 ],
+                'navcollapse' => [
+                    'default' => 3,
+                    'type' => PARAM_INT,
+                ],
                 'showindexactivities' => [
                     'default' => 0,
                     'type' => PARAM_INT,
@@ -343,6 +347,22 @@ class format_simple extends core_courseformat\base {
                         [
                             0 => new \lang_string('no'),
                             1 => new \lang_string('yes'),
+                        ],
+                    ],
+                ]
+            );
+            $courseformatoptions['navcollapse'] = array_merge(
+                $courseformatoptions['navcollapse'],
+                [
+                    'label' => new \lang_string('navcollapse', 'format_simple'),
+                    'help' => 'navcollapse',
+                    'help_component' => 'format_simple',
+                    'element_type' => 'select',
+                    'element_attributes' => [
+                        [
+                            0 => new \lang_string('navcollapsenever', 'format_simple'),
+                            3 => new \lang_string('navcollapseafter', 'format_simple', 3),
+                            10 => new \lang_string('navcollapseafter', 'format_simple', 10),
                         ],
                     ],
                 ]
@@ -899,4 +919,20 @@ class format_simple extends core_courseformat\base {
 
         return 'fa-file';
     }
+}
+
+/**
+ * User preferences this plugin lets users set for themselves through core's web service.
+ *
+ * @return array[] Preference definitions, keyed by name.
+ */
+function format_simple_user_preferences(): array {
+    return [
+        'format_simple_navpinned' => [
+            'type' => PARAM_BOOL,
+            'null' => NULL_NOT_ALLOWED,
+            'default' => 0,
+            'permissioncallback' => [core_user::class, 'is_current_user'],
+        ],
+    ];
 }

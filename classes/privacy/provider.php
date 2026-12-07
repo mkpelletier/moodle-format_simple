@@ -33,7 +33,7 @@ use core_privacy\local\request\writer;
  * Privacy provider for format_simple.
  *
  * The only personal data this plugin stores is the user's own dark mode
- * preference, kept as standard Moodle user preferences.
+ * and navigation pin preferences, kept as standard Moodle user preferences.
  */
 class provider implements
     \core_privacy\local\metadata\provider,
@@ -57,6 +57,10 @@ class provider implements
             'format_simple_darkend',
             'privacy:metadata:preference:format_simple_darkend'
         );
+        $collection->add_user_preference(
+            'format_simple_navpinned',
+            'privacy:metadata:preference:format_simple_navpinned'
+        );
 
         return $collection;
     }
@@ -71,6 +75,7 @@ class provider implements
             'format_simple_darktheme' => 'privacy:metadata:preference:format_simple_darktheme',
             'format_simple_darkstart' => 'privacy:metadata:preference:format_simple_darkstart',
             'format_simple_darkend' => 'privacy:metadata:preference:format_simple_darkend',
+            'format_simple_navpinned' => 'privacy:metadata:preference:format_simple_navpinned',
         ];
 
         foreach ($preferences as $name => $reason) {

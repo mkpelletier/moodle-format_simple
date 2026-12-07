@@ -132,6 +132,7 @@ format_simple/
 | `hiddensections` | `int` | `1` | Whether hidden sections are collapsed (`0`) or invisible (`1`) |
 | `showsection0banner` | `int` | `1` | Display course banner with hero image on section 0 |
 | `section0modal` | `int` | `0` | Show Course Info as floating overlay modal |
+| `navcollapse` | `int` | `3` | Seconds before the nav collapses in view mode: `0` (never), `3` or `10` |
 
 **Section-level options** (defined in `section_format_options()`):
 
@@ -370,7 +371,9 @@ echo $renderer->render($widget);
 
 ### Privacy and services
 
-**Privacy:** Implements `core_privacy\local\metadata\null_provider`. The plugin stores no personal data.
+**Privacy:** Implements `core_privacy\local\metadata\provider` and `user_preference_provider`. The plugin stores only the user's own preferences: `format_simple_darktheme`, `format_simple_darkstart`, `format_simple_darkend` and `format_simple_navpinned`.
+
+**User preferences (lib.php):** `format_simple_user_preferences()` registers `format_simple_navpinned` so the user can set it through core's `core_user_set_user_preferences` (`core_user/repository`), for themselves only.
 
 **Web services (db/services.php):** One AJAX-enabled read service:
 - `format_simple_get_section0_content` — requires login, callable via AJAX
@@ -397,7 +400,8 @@ let activeSection = 0;            // Currently displayed section number
 let isEditing = false;            // Editing mode flag
 let navOpen = false;              // Mobile nav drawer state
 let collapseTimer = null;         // Nav auto-collapse timer
-const COLLAPSE_DELAY = 3000;      // Collapse nav after 3s inactivity
+let collapseDelay = 3000;         // From data-navcollapse; 0 never collapses
+let navPinned = false;            // From data-navpinned; the user's pin
 const viewedUrls = new Set();     // Tracked inline content views (prevents duplicates)
 const VIEW_DELAY = 30000;         // 30s before view completion fetch
 const CIRCUMFERENCE = 2*PI*16;    // SVG progress ring circumference
@@ -412,7 +416,8 @@ const DRAWER_HIDE_DELAY = 3000;   // Close drawer after 3s inactivity
 | `setupNavigation()` | View mode: click handlers for single-section switching |
 | `setupEditingNavigation()` | Editing mode: IntersectionObserver scroll-spy highlights topmost visible section |
 | `switchSection(sectionNum)` | Crossfade transition to target section (fade out → swap → fade in) |
-| `setupNavCollapse()` | Auto-collapse nav panel after 3s of inactivity |
+| `setupNavCollapse()` | Collapse the nav after the course's delay. Held open while the pointer is over it, while keyboard focus (`:focus-visible`) is inside it, or while pinned |
+| `setupNavPin(nav)` | Pin button: toggles `aria-pressed` and saves `format_simple_navpinned` |
 | `setupOutcomesPopovers()` | Toggle outcomes panels with outside-click dismissal |
 | `setupTopNavHover()` | Breadcrumb hover-reveal with delay |
 | `setupKeyboardNav()` | Arrow Up/Down, Home/End navigation within nav panel |
@@ -570,6 +575,8 @@ When `section0modal` is enabled:
 **Data attributes on root:**
 - `data-courseid` — course ID
 - `data-activesection` — currently active section number
+- `data-navcollapse` — seconds before the nav collapses, `0` for never
+- `data-navpinned` — `'true'` if the user pinned the nav open
 - `data-editing` — `'true'` if editing mode
 
 **Structure:**
@@ -738,6 +745,7 @@ Lightness is adjusted in HSL, so hue and saturation hold and the shifted colour 
 - **Nav panel:** Sticky positioned, scrollable, border-right separator
 - **Content area:** 32px padding, scrollable, max-width constrained
 - **Nav collapse:** Width transitions from 280px → 60px, labels fade out
+- **Nav pin:** `.simple-nav-footer` sticks to the foot of the nav; hidden at 1024px and below, where the nav is a drawer
 
 ### Component styles
 
@@ -810,6 +818,8 @@ All strings defined in `lang/en/format_simple.php`:
 | `hiddensections` | Hidden sections | Course option |
 | `showsection0banner` | Show course banner | Course option |
 | `section0modal` | Show Course Info as overlay | Course option |
+| `navcollapse` | Collapse the unit navigation | Course option |
+| `navpin` | Keep navigation open | Nav pin button |
 | `courseinfo` | Course Info | Section 0 modal title |
 | `restricted_prereqs` | Prerequisites | Restriction label |
 | `restricted_info` | This unit is not yet available... | Restriction message |
@@ -825,7 +835,7 @@ All strings defined in `lang/en/format_simple.php`:
 | `close` | Close | Modal close button |
 | `loading` | Loading... | Modal loading state |
 | `failedtoload` | Failed to load course info. | AJAX error |
-| `privacy:metadata` | The Simple format plugin does not store any personal data. | Privacy |
+| `privacy:metadata:preference:*` | One per stored user preference | Privacy |
 
 ---
 
@@ -1000,6 +1010,7 @@ $plugin->release   = '0.6.0';
 | `hiddensections` | Hidden sections | Select | `1` (Invisible) | `0` = collapsed (visible but closed), `1` = invisible (completely hidden) |
 | `showsection0banner` | Show course banner | Checkbox | `1` (Yes) | Display hero banner with course image and name on section 0 |
 | `section0modal` | Show Course Info as overlay | Checkbox | `0` (No) | Display section 0 in a floating modal instead of inline in navigation |
+| `navcollapse` | Collapse the unit navigation | Select | `3` (After 3 seconds) | `0` = never, `3` or `10` = seconds before the nav narrows to progress indicators in view mode. When it can collapse, logged-in users get a pin to keep it open for themselves. |
 | `skipsingleforumindex` | Open single Q&A discussions directly | Select | `1` (Yes) | A Q&A forum whose only visible discussion (per group in separate groups mode) is one opens straight into it via `forumview.php`, which marks the forum viewed. Users with `moodle/site:accessallgroups` always get the list. Only course-page links change; other entry points (activity navigation, notifications, calendar) still open the list. |
 
 ### Section-level settings
@@ -1231,13 +1242,13 @@ Acceptance test in `tests/behat/format_simple.feature`.
 
 ### Data storage
 
-The plugin stores **no personal data**. Format options (section names, learning outcomes) are stored in Moodle's standard `course_format_options` table and are course-level, not user-level.
+The plugin stores only each user's own preferences, in Moodle's standard user preferences: the colour theme and its auto mode times, and whether the unit navigation is pinned open. Format options (section names, learning outcomes, the nav collapse delay) are stored in Moodle's standard `course_format_options` table and are course-level, not user-level.
 
 ### Privacy compliance
 
-- **Privacy provider:** `null_provider` — declares no personal data storage
-- **GDPR data export:** Not applicable
-- **GDPR data deletion:** Not applicable
+- **Privacy provider:** `user_preference_provider` — declares the four user preferences
+- **GDPR data export:** The preferences the user has set are exported
+- **GDPR data deletion:** Handled by core, which deletes a user's preferences with the user
 
 ### Security measures
 
