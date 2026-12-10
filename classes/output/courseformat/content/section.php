@@ -25,6 +25,7 @@
 namespace format_simple\output\courseformat\content;
 
 use core_courseformat\output\local\content\section as section_base;
+use format_simple\local\text;
 use renderer_base;
 use stdClass;
 
@@ -62,7 +63,7 @@ class section extends section_base {
         $data = new stdClass();
         $data->num = (int) $section->section;
         $data->id = (int) $section->id;
-        $data->name = $format->get_section_name($section);
+        $data->name = text::plain($format->get_section_name($section));
         $data->isactive = false;
         $data->editing = $PAGE->user_is_editing();
 
@@ -267,7 +268,7 @@ class section extends section_base {
             $cmdata->description = $this->get_filtered_content($cm);
         }
         $cmdata->hasdescription = ($cmdata->description !== '');
-        $cmdata->name = $cm->get_formatted_name();
+        $cmdata->name = text::plain($cm->get_formatted_name());
         $cmdata->modname = $cm->modname;
         $cmdata->url = $cm->url ? $cm->url->out(false) : '';
         // A Q&A forum holding one discussion for this student opens that discussion directly.
@@ -863,7 +864,7 @@ class section extends section_base {
             $text = trim($line);
             if ($text !== '') {
                 $outcome = new stdClass();
-                $outcome->text = format_string($text);
+                $outcome->text = text::plain(format_string($text));
                 $outcomes[] = $outcome;
             }
         }

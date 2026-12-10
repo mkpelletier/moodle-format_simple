@@ -432,4 +432,33 @@ final class section_rendering_test extends \advanced_testcase {
         $this->assertFalse($item->haseditablename);
         $this->assertSame('', $item->editablename);
     }
+
+    /**
+     * Ampersands in names show as "&", not "&amp;", once the template has escaped them.
+     */
+    public function test_ampersands_are_escaped_once(): void {
+        global $DB, $PAGE;
+
+        $this->resetAfterTest(true);
+        $this->setAdminUser();
+
+        [$course, $section] = $this->make_course();
+        $DB->set_field('course_sections', 'name', 'Prayer & Worship', ['id' => $section->id]);
+        rebuild_course_cache($course->id, true);
+        $this->getDataGenerator()->create_module('page', [
+            'course' => $course->id,
+            'section' => 1,
+            'name' => 'Q&A "live"',
+        ]);
+
+        $data = $this->export_section($course, $section);
+
+        // The template does the escaping, so the data carries plain text.
+        $this->assertSame('Prayer & Worship', $data->name);
+        $this->assertSame('Q&A "live"', $data->learningcontent[0]->name);
+
+        $html = $PAGE->get_renderer('core')->render_from_template('format_simple/local/content/section', $data);
+        $this->assertStringContainsString('Prayer &amp; Worship', $html);
+        $this->assertStringNotContainsString('&amp;amp;', $html);
+    }
 }

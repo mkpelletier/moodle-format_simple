@@ -25,6 +25,7 @@
 namespace format_simple\output\courseformat;
 
 use core_courseformat\output\local\content as content_base;
+use format_simple\local\text;
 use renderer_base;
 use stdClass;
 
@@ -112,12 +113,12 @@ class content extends content_base {
 
             if ($sectiondata->showbanner) {
                 $coursecontext = \context_course::instance($course->id);
-                $sectiondata->courseshortname = format_string($course->shortname);
-                $sectiondata->coursefullname = format_string(
+                $sectiondata->courseshortname = text::plain(format_string($course->shortname));
+                $sectiondata->coursefullname = text::plain(format_string(
                     $course->fullname,
                     true,
                     ['context' => $coursecontext]
-                );
+                ));
 
                 $courseimage = course_get_courseimage($course);
                 if ($courseimage) {
@@ -265,7 +266,7 @@ class content extends content_base {
 
             $item = new stdClass();
             $item->id = (int) $cm->id;
-            $item->name = $cm->get_formatted_name();
+            $item->name = text::plain($cm->get_formatted_name());
             $item->iscomplete = $iscomplete;
             $item->ismanualcompletion = ($cm->completion == COMPLETION_TRACKING_MANUAL);
             $item->completionstate = $iscomplete ? 'complete' : 'incomplete';
@@ -295,7 +296,7 @@ class content extends content_base {
         $navitem = new stdClass();
         $navitem->num = (int) $section->section;
         $navitem->id = (int) $section->id;
-        $navitem->name = $format->get_section_name($section);
+        $navitem->name = text::plain($format->get_section_name($section));
         $navitem->isactive = false;
 
         // Availability / restriction status.
