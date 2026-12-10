@@ -2,7 +2,7 @@
 
 All notable changes to the Simple course format plugin are documented in this file.
 
-## v1.3.1 (unreleased)
+## v1.3.1 (2026-12-10) - Stable
 
 ### Fixed
 - An ampersand in a unit title showed as "&amp;" on the course page and in the unit navigation
