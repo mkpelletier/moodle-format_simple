@@ -4569,3 +4569,237 @@ body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(
 body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .tox .tox-dialog__table tbody tr {
     border-bottom-color: #2a3346;
 }
+
+/* Text that is in no paragraph, list or label of its own (a quiz report's attempt count, a marking
+   guide's criterion names) inherits the body's near-black. It inherits a light colour instead. */
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] #region-main,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] [data-region="grade-panel"],
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .tertiary-navigation .btn.dropdown-toggle:not([class*="btn-outline"]):not(.btn-primary):not(.btn-secondary) {
+    color: #e8eaf0;
+}
+
+/* An activity's description and completion box is a light grey panel, under text the rules above
+   have already made light. */
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .activity-details:not(:empty) {
+    background-color: #182234;
+}
+
+/* A description pasted in with its own black text would vanish on that panel. */
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .activity-description :is(
+[style*="color: #000"],
+[style*="color:#000"],
+[style*="color: rgb(0, 0, 0)"],
+[style*="color: black"],
+[style*="color:black"]):not([style*="background"]) {
+    /* stylelint-disable-next-line declaration-no-important */
+    color: #e8eaf0 !important;
+}
+
+/* Marking guides and rubrics: on an assignment's own page, in Moodle's grader and in the form editor.
+   Naming Moodle's own id for a rubric lets these win over a site's custom styles, which tend to use it. */
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .gradingform_guide,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(.gradingform_rubric, #rubric-rubric) {
+    color: #e8eaf0;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .gradingform_guide .criterion,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(.gradingform_rubric, #rubric-rubric) .criterion,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(.gradingform_rubric, #rubric-rubric) .criterion .levels .level {
+    border-color: #2a3346;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .gradingform_guide .criterion.even,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(.gradingform_rubric, #rubric-rubric) .criterion.even td {
+    background: #1e293d;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(.gradingform_rubric, #rubric-rubric) .criterion.odd td,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign [data-region="grade-panel"] :is(.gradingform_rubric, #rubric-rubric) .criterion .levels {
+    background: #182234;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(.gradingform_rubric, #rubric-rubric) .criterion .levels .level.checked,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(.gradingform_rubric, #rubric-rubric).evaluate .criterion .levels .level:hover {
+    background: #0f3b2b;
+    border-color: #34d399;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(.gradingform_rubric, #rubric-rubric) .criterion .levels .level.currentchecked:not(.checked) {
+    background: #3a1418;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(.gradingform_rubric, #rubric-rubric):is(.editor, .evaluate, .review, .view) {
+    background: #182234;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(.gradingform_rubric, #rubric-rubric) tr.criterion,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(.gradingform_rubric, #rubric-rubric) td.controls {
+    background: #182234;
+    border-color: #2a3346;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(.gradingform_rubric, #rubric-rubric) td.description,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(.gradingform_rubric, #rubric-rubric) .optionsheading {
+    color: #e8eaf0;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(.gradingform_rubric, #rubric-rubric) td.level:hover,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(.gradingform_rubric, #rubric-rubric) td.description .plainvalue,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(.gradingform_rubric, #rubric-rubric) .options {
+    background: #24314a;
+    border-color: #2a3346;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(.gradingform_rubric, #rubric-rubric) .criterion .score {
+    color: #34d399;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .gradingform_guide .plainvalue.empty,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(.gradingform_rubric, #rubric-rubric) .plainvalue.empty {
+    color: #a8b0c3;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .gradingform_guide .criterion .description.error,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(.gradingform_rubric, #rubric-rubric) .criterion .description.error,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(.gradingform_rubric, #rubric-rubric) .criterion .levels .level :is(.definition, .score).error,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .gradingform_guide-regrade,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .gradingform_rubric-regrade {
+    background: #3a1418;
+    border-color: #5c2028;
+    color: #f9d6d9;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .gradingform_guide-restored,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .gradingform_rubric-restored {
+    background: #3a2e0f;
+    border-color: #5c491a;
+    color: #fbe6cf;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .gradingform_guide-error,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .gradingform_rubric-error {
+    color: #f87171;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(.gradingform_rubric, #rubric-rubric).editor .addcriterion input,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(.gradingform_rubric, #rubric-rubric).editor .addlevel input {
+    background-color: #a8b0c3;
+    color: #0f1420;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .gradingform_guide_editform .status,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .gradingform_rubric_editform .status {
+    border-color: #2a3346;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .gradingform_guide_editform .status.ready,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .gradingform_rubric_editform .status.ready {
+    background-color: #0f2e22;
+    color: #34d399;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .gradingform_guide_editform .status.draft,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .gradingform_rubric_editform .status.draft {
+    background-color: #3a2e0f;
+    color: #fbbf24;
+}
+
+/* An assignment's status cells are black text on a pastel; "not graded" is black on nothing at all. */
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign td.submissionstatus,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign div.submissionstatus,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign a:link.submissionstatus,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign td.submissionreopened,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign div.submissionreopened,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign td.submissionnotgraded,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign div.submissionnotgraded {
+    background-color: #1e293d;
+    color: #e8eaf0;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign td.submissionstatussubmitted,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign div.submissionstatussubmitted,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign a:link.submissionstatussubmitted,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign td.submissiongraded,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign div.submissiongraded,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign td.earlysubmission,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign div.earlysubmission {
+    background-color: #0f2e22;
+    color: #34d399;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign td.submissionstatusdraft,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign div.submissionstatusdraft,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign a:link.submissionstatusdraft,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign td.submissionlocked,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign div.submissionlocked {
+    background-color: #3a2e0f;
+    color: #fbbf24;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign td.latesubmission,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign div.latesubmission,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign a:link.latesubmission,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign td.gradingreminder,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign div.gradingreminder {
+    background-color: #3a1418;
+    color: #fb8f8f;
+}
+
+/* Moodle's own assignment grader. */
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign [data-region="grade-panel"] {
+    background-color: #0f1420;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign [data-region="grade-panel"] .mform .fitem:is(.fitem_ftext, .fitem_f, .fitem_feditor, .fitem_fgrading, .fitem_ffilemanager),
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign [data-region="grade-panel"] .fitem.has-popout,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign [data-region="grade-panel"] .popout {
+    background-color: #182234;
+    border-color: #2a3346;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign [data-region="grade-panel"] .showmarkerdesc,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign [data-region="grade-panel"] .showstudentdesc,
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign [data-region="configure-filters"],
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign [data-region="review-panel"] [data-region="review-panel-toggle"] {
+    background-color: #1e293d;
+    border-color: #2a3346;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign [data-region="grade-panel"] .submissionstatustable :is(.submissioneditable, .submissionnoteditable) {
+    color: #fb8f8f;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"].path-mod-assign [data-region="configure-filters"]::after {
+    border-bottom-color: #1e293d;
+}
+
+/* The large "edit" and "delete" tiles on the advanced grading page. */
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .actions a.action.btn {
+    border-color: #4a5568;
+    color: #e8eaf0;
+    filter: none;
+}
+
+/* The arrow beside "Comments" is a black picture, not a font icon. */
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .comment-link img.icon {
+    filter: invert(1) brightness(1.4);
+}
+
+/* The arrow of an autocomplete box sits on the box, which is dark. */
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .form-autocomplete-downarrow {
+    color: #e8eaf0;
+}
+
+/* The tabs under a course's or activity's title keep the light mode's mid grey: .nav-link in
+   older Moodle versions, .mds-nav-pill in 5.3. The open tab is a light pill of its own and is left alone. */
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .secondary-navigation .nav-link:not(.active),
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .secondarynav-tabbar .mds-nav-pill:not(.mds-nav-pill--selected) {
+    color: #a8b0c3;
+    filter: none;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .secondary-navigation .nav-link:not(.active):is(:hover, :focus),
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .secondarynav-tabbar .mds-nav-pill:not(.mds-nav-pill--selected):is(:hover, :focus, .show) {
+    background-color: #1e293d;
+    color: #e8eaf0;
+}

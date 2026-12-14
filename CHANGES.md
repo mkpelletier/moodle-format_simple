@@ -2,7 +2,7 @@
 
 All notable changes to the Simple course format plugin are documented in this file.
 
-## Unreleased
+## v1.4.0 (2026-12-14) - Stable
 
 ### Added
 - In editing mode, an add button appears between activities on hover or keyboard focus, so a new
@@ -12,6 +12,14 @@ All notable changes to the Simple course format plugin are documented in this fi
     own group.
   - No button is shown above a featured item at the top of a unit, because anything added there
     could take its place as the featured content.
+
+### Fixed
+- Dark mode: an activity's description showed light text on a light panel, on every activity page.
+  Text with no paragraph or list of its own, such as a quiz report's attempt count, was black on the
+  dark page.
+- Dark mode: marking guides, rubrics, assignment status cells and Moodle's own assignment grader have
+  dark surfaces and readable text.
+- Dark mode: the tabs under the course title were too dim to read easily.
 
 ## v1.3.1 (2026-12-10) - Stable
 
