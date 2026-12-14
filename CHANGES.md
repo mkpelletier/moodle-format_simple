@@ -2,6 +2,17 @@
 
 All notable changes to the Simple course format plugin are documented in this file.
 
+## Unreleased
+
+### Added
+- In editing mode, an add button appears between activities on hover or keyboard focus, so a new
+  activity can go straight to where it belongs instead of being moved up from the bottom (#17).
+  Touch screens, which cannot hover, always show it.
+  - An activity that belongs in another group than the one it was added to goes to the end of its
+    own group.
+  - No button is shown above a featured item at the top of a unit, because anything added there
+    could take its place as the featured content.
+
 ## v1.3.1 (2026-12-10) - Stable
 
 ### Fixed

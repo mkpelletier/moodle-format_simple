@@ -50,6 +50,8 @@
     * completionlabel - Short statement of what the activity requires.
     * completiontooltip - The completion conditions and their status.
     * completionstate - Either complete or incomplete, counted by the progress ring.
+    * hasinsertbutton - Whether an activity may be added directly above this one.
+    * insertbutton - Core's rendered button for doing so.
     * hasviewtracking - Whether the activity's view event can be raised from JavaScript.
     * viewservice - Name of the web service that raises the view event.
     * viewparam - Name of that service's instance id parameter.
@@ -203,6 +205,7 @@
         {{/islabel}}
         {{^islabel}}
         <div class="simple-cm-wrapper {{#ishidden}}is-dimmed{{/ishidden}} {{#isstealth}}is-dimmed is-stealth{{/isstealth}}" id="module-{{id}}" data-for="cmitem" data-id="{{id}}">
+            {{> format_simple/local/content/cm/insert }}
             {{#hasinlinecontent}}
             <div class="simple-inline-content"
                  {{#hasviewtracking}}data-viewservice="{{viewservice}}" data-viewparam="{{viewparam}}" data-viewinstance="{{viewinstance}}"{{/hasviewtracking}}>
@@ -266,6 +269,7 @@
              data-for="cmitem"
              data-id="{{id}}"
              data-zone="learning">
+            {{> format_simple/local/content/cm/insert }}
 
             {{#isprimary}}
                 {{#hasinlinecontent}}
@@ -359,6 +363,7 @@
         {{#resources}}
         {{#hasprecedinglabels}}{{#precedinglabels}}{{> format_simple/local/content/cm/label }}{{/precedinglabels}}{{/hasprecedinglabels}}
         <div class="simple-cm-wrapper {{#ishidden}}is-dimmed{{/ishidden}} {{#isstealth}}is-dimmed is-stealth{{/isstealth}}" id="module-{{id}}" data-for="cmitem" data-id="{{id}}" data-zone="resources">
+            {{> format_simple/local/content/cm/insert }}
             <div class="simple-cm-card simple-cm-card-resource">
                 <span class="simple-resource-icon" aria-hidden="true">
                     <i class="fa {{faicon}}"></i>
@@ -391,6 +396,7 @@
         {{#activities}}
         {{#hasprecedinglabels}}{{#precedinglabels}}{{> format_simple/local/content/cm/label }}{{/precedinglabels}}{{/hasprecedinglabels}}
         <div class="simple-cm-wrapper {{#ishidden}}is-dimmed{{/ishidden}} {{#isstealth}}is-dimmed is-stealth{{/isstealth}}" id="module-{{id}}" data-for="cmitem" data-id="{{id}}" data-zone="activities">
+            {{> format_simple/local/content/cm/insert }}
             <div class="simple-cm-card simple-cm-card-activity">
                 <img src="{{iconurl}}" alt="" class="simple-cm-icon" aria-hidden="true">
                 <span class="simple-cm-name">

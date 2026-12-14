@@ -1498,11 +1498,15 @@ define([
             return;
         }
 
-        // Check for children that are NOT the card and NOT the edit controls.
+        // Check for children that are NOT the card and NOT the editing controls.
         var children = cmitem.children;
         for (var i = 0; i < children.length; i++) {
             var child = children[i];
-            if (child === card || child.classList.contains('simple-cm-edit')) {
+            if (
+                child === card
+                || child.classList.contains('simple-cm-edit')
+                || child.classList.contains('simple-cm-insert')
+            ) {
                 continue;
             }
             // Found injected content — hide the card.

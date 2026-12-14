@@ -37,6 +37,8 @@ Activities are automatically sorted into zones based on their module type:
 | **Related Resources** | URL, File, Book, Folder — with mimetype icons for PDFs, Word, Excel, PowerPoint, images, video, audio, and archives |
 | **Related Activities** | Assignment, Quiz, Forum, and all other activity types |
 
+In editing mode, hovering between two activities shows a button for adding another one there. If the new activity belongs in a different zone, it goes to the end of that zone.
+
 The first learning content item in each section is rendered inline (embedded) rather than as a link. Completion tracking badges appear on every activity card, supporting both automatic and manual completion.
 
 ## Requirements

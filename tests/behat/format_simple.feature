@@ -118,3 +118,22 @@ Feature: Simple format course display and navigation
     And I hover ".drawer-right [data-action='closedrawer']" "css_element"
     And I click on ".drawer-right [data-action='closedrawer']" "css_element"
     And "//div[contains(@class, 'tooltip') and contains(@class, 'show')][contains(., 'Close block drawer')]" "xpath_element" should not exist
+
+  @javascript
+  Scenario: A teacher can insert an activity between two others
+    Given the following "activities" exist:
+      | activity | name         | course | idnumber | section |
+      | page     | Main page    | C1     | page1    | 1       |
+      | folder   | First folder | C1     | folder1  | 1       |
+      | folder   | Last folder  | C1     | folder2  | 1       |
+      | forum    | Only forum   | C1     | forum1   | 1       |
+    And I log in as "teacher1"
+    And I am on "Course 1" course homepage with editing mode on
+    # The first piece of learning content is featured, so nothing can be added above it.
+    And "Insert content before 'Main page'" "button" should not exist
+    # The button must not be mistaken for inline content, which hides the activity's card.
+    And "Last folder" "link" should be visible
+    When I hover "Insert content before 'Last folder'" "button"
+    And I click on "Insert content before 'Last folder'" "button"
+    And I click on "Activity or resource" "button" in the ".simple-cm-insert .dropdown-menu.show" "css_element"
+    Then I should see "Assignment" in the "Add an activity or resource" "dialogue"

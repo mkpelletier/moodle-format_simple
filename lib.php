@@ -937,3 +937,28 @@ function format_simple_user_preferences(): array {
         ],
     ];
 }
+
+/**
+ * Settle where an activity goes after a teacher inserts it above another one.
+ *
+ * Core calls this once an activity has been created or updated. Only creation from an "insert
+ * before" button carries beforemod.
+ *
+ * @param stdClass $moduleinfo The module's form data.
+ * @param stdClass $course The course.
+ * @return stdClass The module's form data, unchanged.
+ */
+function format_simple_coursemodule_edit_post_actions($moduleinfo, $course) {
+    if (
+        !empty($moduleinfo->beforemod)
+        && empty($moduleinfo->update)
+        && course_get_format($course->id)->get_format() === 'simple'
+    ) {
+        \format_simple\local\placement::settle_inserted_cm(
+            (int) $course->id,
+            (int) $moduleinfo->coursemodule,
+            (int) $moduleinfo->beforemod
+        );
+    }
+    return $moduleinfo;
+}

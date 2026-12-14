@@ -1832,6 +1832,98 @@ body.format-simple .simple-nav-callout {
     position: relative;
 }
 
+/* ---- Insert Activity Button ----
+   Lies over the gap above an item while editing. The gap is wider than it is for students so
+   that there is something to hover without covering the cards on either side. */
+
+.format-simple.editing .simple-cmlist,
+.format-simple.editing .simple-section-info [data-for="cmlist"] {
+    gap: 16px;
+}
+
+.format-simple .simple-cm-insert {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 16px;
+    opacity: 0;
+    transition: opacity var(--simple-transition-fast);
+}
+
+.format-simple .simple-cm-insert::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    border-top: 1px solid var(--simple-accent);
+}
+
+.format-simple .simple-cm-insert:hover,
+.format-simple .simple-cm-insert:focus-within,
+.format-simple .simple-cm-insert:has(.dropdown-menu.show) {
+    opacity: 1;
+}
+
+.format-simple .simple-cm-insert .btn.add-content {
+    position: relative;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 6px;
+    border: 1px solid var(--simple-accent);
+    border-radius: 13px;
+    background: var(--simple-surface);
+    color: var(--simple-accent);
+    line-height: 1;
+    /* Taller than the gap, so it must not catch clicks meant for the cards until it shows. */
+    pointer-events: none;
+}
+
+.format-simple .simple-cm-insert:hover .btn.add-content,
+.format-simple .simple-cm-insert:focus-within .btn.add-content,
+.format-simple .simple-cm-insert:has(.dropdown-menu.show) .btn.add-content {
+    pointer-events: auto;
+}
+
+.format-simple .simple-cm-insert .btn.add-content:hover {
+    background: var(--simple-accent-light);
+}
+
+.format-simple .simple-cm-insert .btn.add-content:focus-visible {
+    outline: 2px solid var(--simple-accent);
+    outline-offset: 2px;
+}
+
+.format-simple .simple-cm-insert .btn.add-content .icon {
+    width: 12px;
+    height: 12px;
+    margin: 0;
+    color: inherit;
+    font-size: 12px;
+}
+
+/* Touch screens cannot hover, so the button is always there. */
+@media (hover: none) {
+    .format-simple .simple-cm-insert {
+        opacity: 1;
+    }
+
+    .format-simple .simple-cm-insert .btn.add-content {
+        pointer-events: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .format-simple .simple-cm-insert {
+        transition: none;
+    }
+}
+
 /* ---- Add Activity Button ---- */
 
 .format-simple .simple-section-addactivity {

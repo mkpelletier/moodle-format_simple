@@ -30,6 +30,8 @@
     * editing bool Whether editing mode is on
     * hascmcontrolmenu bool Whether there is an editing menu to show
     * cmcontrolmenu string The rendered editing menu
+    * hasinsertbutton bool Whether an activity may be added directly above this label
+    * insertbutton string Core's rendered button for doing so
 
     Example context (json):
     {
@@ -39,7 +41,9 @@
         "isstealth": false,
         "editing": false,
         "hascmcontrolmenu": false,
-        "cmcontrolmenu": ""
+        "cmcontrolmenu": "",
+        "hasinsertbutton": false,
+        "insertbutton": ""
     }
 }}
 <div class="simple-label {{#ishidden}}is-dimmed{{/ishidden}} {{#isstealth}}is-dimmed is-stealth{{/isstealth}}"
@@ -47,6 +51,7 @@
      data-for="cmitem"
      data-id="{{id}}"
      data-zone="label">
+    {{> format_simple/local/content/cm/insert }}
     <div class="simple-label-content">
         {{{inlinecontent}}}
     </div>

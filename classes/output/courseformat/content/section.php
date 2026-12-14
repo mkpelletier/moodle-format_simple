@@ -36,6 +36,9 @@ use stdClass;
  * content embedding, resource icons, and learning outcomes display.
  */
 class section extends section_base {
+    /** @var bool Whether the user is editing and may add activities here. */
+    private bool $canaddcms = false;
+
     /**
      * Returns the template name for this output class.
      *
@@ -116,6 +119,7 @@ class section extends section_base {
 
             // Add an activity or resource button.
             if (has_capability('moodle/course:manageactivities', $coursecontext)) {
+                $this->canaddcms = true;
                 // Moodle 5.1 replaced course_section_add_cm_control() (MDL-80295). Production
                 // is still on 5.0, which only has the old method.
                 if (method_exists($output, 'section_add_cm_controls')) {
@@ -219,6 +223,15 @@ class section extends section_base {
                 $this->apply_inplace_completion($primary, $modinfo->get_cm((int) $primary->id));
             }
             $data->learningcontent[$primaryindex] = $primary;
+
+            // Anything added above a featured item that comes first would take its place, so
+            // nothing is offered there, nor above the labels that introduce it.
+            if ($primaryindex === 0) {
+                foreach ([$primary, ...$primary->precedinglabels] as $item) {
+                    $item->insertbutton = '';
+                    $item->hasinsertbutton = false;
+                }
+            }
         }
 
         // Section completion progress.
@@ -242,6 +255,22 @@ class section extends section_base {
         $data->str_nooutcomes = get_string('nooutcomes', 'format_simple');
 
         return $data;
+    }
+
+    /**
+     * Render core's button for adding an activity directly above another one.
+     *
+     * @param \cm_info $cm The course module to insert before.
+     * @param renderer_base $output The renderer.
+     * @return string The button's HTML.
+     */
+    private function get_insert_button(\cm_info $cm, renderer_base $output): string {
+        // Moodle 5.1 moved this class. Production is still on 5.0, which only has the old one.
+        $classname = \core_courseformat\output\local\content\activitychooserbutton::class;
+        if (!class_exists($classname)) {
+            $classname = \core_course\output\activitychooserbutton::class;
+        }
+        return $output->render(new $classname($this->section, $cm));
     }
 
     /**
@@ -281,6 +310,8 @@ class section extends section_base {
         $cmdata->isstealth = $cm->is_stealth();
         $cmdata->isprimary = false;
         $cmdata->editing = $PAGE->user_is_editing();
+        $cmdata->insertbutton = $this->canaddcms ? $this->get_insert_button($cm, $output) : '';
+        $cmdata->hasinsertbutton = ($cmdata->insertbutton !== '');
 
         // Completion state. Activity cards show a compact indicator of their own; content
         // rendered in place gets core's fuller treatment, added further down once we know
